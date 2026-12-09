@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Para mi Sarita</title>
+<meta name="claude:search" content="Una página romántica con un corazón que se abre al tocarlo y muestra una carta de amor para Sarita, rodeada de gerberas y lirios. Parecida a una tarjeta o carta digital de San Valentín.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbe9ee;--bg2:#f6c9d6;--ink:#5a2a3a;--paper:#fffaf3;--heart:#d6335c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1219;--bg2:#4a1d2c;--ink:#4a2332;--paper:#fff6ec}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,var(--bg),var(--bg2));font-family:'Lora',Georgia,serif;overflow-x:hidden;overflow-y:auto}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;position:relative}
+.hint{font-family:'Caveat',cursive;font-size:30px;color:var(--ink);text-align:center;margin:18px 0 0;transition:opacity .4s}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hint{color:#ffd9e3}}
+.heart{width:min(72vw,300px);cursor:pointer;background:none;border:0;padding:0;animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(150,20,60,.35))}
+.heart:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:50%}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.09)}30%{transform:scale(1)}45%{transform:scale(1.06)}}
+.heart svg{width:100%;display:block}
+.half{transition:transform 1s cubic-bezier(.6,0,.3,1),opacity 1s}
+.opened .heart{animation:none;pointer-events:none}
+.opened .hl{transform:translate(-60px,-20px) rotate(-25deg);opacity:0}
+.opened .hr{transform:translate(60px,-20px) rotate(25deg);opacity:0}
+.opened .hint{opacity:0;height:0;margin:0}
+.opened .heart{position:absolute;opacity:0;transition:opacity .8s .6s}
+.letter{display:none;position:relative;width:min(94vw,520px);margin:0 auto}
+.opened .letter{display:block;animation:rise 1.1s .5s both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.7)}to{opacity:1;transform:none}}
+.paper{background:var(--paper);color:var(--ink);padding:34px 28px 30px;border-radius:6px;box-shadow:0 18px 40px rgba(120,30,60,.3);position:relative;z-index:2;background-image:repeating-linear-gradient(transparent 0 33px,rgba(214,51,92,.12) 33px 34px)}
+.paper h1{font-family:'Caveat',cursive;font-size:40px;margin:0 0 10px;font-weight:700;color:var(--heart)}
+.paper p{font-size:17px;line-height:34px;margin:0 0 4px}
+.sign{font-family:'Caveat',cursive;font-size:32px;text-align:right;margin-top:14px;color:var(--heart);line-height:1.1}
+.fl{position:absolute;z-index:3;pointer-events:none;transform-origin:50% 50%}
+.fl svg{width:100%;height:100%;display:block;overflow:visible}
+.sway{animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.bg-float{position:fixed;inset:0;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <g id="gerbera">
+  <g fill="#ff7a59"><g id="ring">
+   <ellipse cx="0" cy="-30" rx="6" ry="22"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(20)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(40)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(60)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(80)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(100)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(120)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(140)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(160)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(200)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(220)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(240)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(260)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(280)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(300)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(320)"/><ellipse cx="0" cy="-30" rx="6" ry="22" transform="rotate(340)"/>
+  </g></g>
+  <g fill="#ffb199" transform="rotate(10) scale(.72)"><use href="#ring"/></g>
+  <circle r="9" fill="#5b2a1a"/><circle r="5" fill="#f2c14e"/>
+ </g>
+ <g id="lily">
+  <g fill="#fffaf5" stroke="#e8c9d4" stroke-width="1.2">
+   <path id="lp" d="M0 0C-16-14-16-46 0-68C16-46 16-14 0 0Z"/>
+   <path d="M0 0C-16-14-16-46 0-68C16-46 16-14 0 0Z" transform="rotate(60)"/>
+   <path d="M0 0C-16-14-16-46 0-68C16-46 16-14 0 0Z" transform="rotate(120)"/>
+   <path d="M0 0C-16-14-16-46 0-68C16-46 16-14 0 0Z" transform="rotate(180)"/>
+   <path d="M0 0C-16-14-16-46 0-68C16-46 16-14 0 0Z" transform="rotate(240)"/>
+   <path d="M0 0C-16-14-16-46 0-68C16-46 16-14 0 0Z" transform="rotate(300)"/>
+  </g>
+  <g stroke="#f5a3bd" stroke-width="2" fill="none" stroke-linecap="round"><path d="M0 0V-40"/><path d="M0 0V-40" transform="rotate(60)"/><path d="M0 0V-40" transform="rotate(120)"/><path d="M0 0V-40" transform="rotate(180)"/><path d="M0 0V-40" transform="rotate(240)"/><path d="M0 0V-40" transform="rotate(300)"/></g>
+  <g stroke="#9a6a3a" stroke-width="1.5"><path d="M0 0L-14-30M0 0L-4-36M0 0L8-34M0 0L16-26"/></g>
+  <g fill="#d9772b"><circle cx="-14" cy="-30" r="3.2"/><circle cx="-4" cy="-36" r="3.2"/><circle cx="8" cy="-34" r="3.2"/><circle cx="16" cy="-26" r="3.2"/></g>
+ </g>
+</defs>
+</svg>
+
+<main class="stage" id="stage">
+ <button class="heart" id="heart" aria-label="Abrir el corazón">
+  <svg viewBox="0 0 200 180" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b8b"/><stop offset="1" stop-color="#c2224d"/></linearGradient></defs>
+   <g class="half hl"><path d="M100 168C40 120 8 88 8 52C8 26 28 8 52 8C72 8 90 20 100 38L92 62L108 84L96 108L106 130Z" fill="url(#g)"/></g>
+   <g class="half hr"><path d="M100 168C160 120 192 88 192 52C192 26 172 8 148 8C128 8 110 20 100 38L92 62L108 84L96 108L106 130Z" fill="url(#g)" opacity=".96"/></g>
+   <ellipse cx="55" cy="45" rx="14" ry="8" fill="#fff" opacity=".35" transform="rotate(-35 55 45)"/>
+  </svg>
+ </button>
+ <p class="hint" id="hint">Toca el corazón, Sarita 💗</p>
+
+ <section class="letter" aria-live="polite">
+  <div class="fl sway" style="width:110px;height:110px;left:-34px;top:-40px"><svg viewBox="-90 -90 180 180"><use href="#lily" transform="scale(1.2)"/></svg></div>
+  <div class="fl sway" style="width:90px;height:90px;right:-26px;top:-34px;animation-delay:-1.5s"><svg viewBox="-70 -70 140 140"><use href="#gerbera"/></svg></div>
+  <div class="fl sway" style="width:74px;height:74px;left:40px;top:-52px;animation-delay:-2.5s"><svg viewBox="-70 -70 140 140"><use href="#gerbera"/></svg></div>
+  <div class="paper">
+   <h1>Mi Sarita linda,</h1>
+   <p>Mi borreguito hermoso: hoy quise abrirte el corazón, así, tal cual, para que veas todo lo que hay dentro.</p>
+   <p>Siento una ternura enorme cada vez que sonríes. Contigo todo se vuelve más suave, más bonito, más mío.</p>
+   <p>Me encanta tu risa, tu forma de ser y cómo haces que hasta los días grises se llenen de color, como estas flores.</p>
+   <p>Gracias por cuidarme, por escucharme y por ser mi lugar favorito en el mundo. Contigo quiero muchos días más, y muchas más gerberas y lirios.</p>
+   <p>Te quiero muchísimo, más de lo que cabe en un corazón... y aun así, aquí cabe todo por ti.</p>
+   <div class="sign">Con todo mi amor,<br>tu pastorcito 🐑💗</div>
+  </div>
+  <div class="fl sway" style="width:100px;height:100px;left:-30px;bottom:-40px;animation-delay:-3s"><svg viewBox="-70 -70 140 140"><use href="#gerbera"/></svg></div>
+  <div class="fl sway" style="width:120px;height:120px;right:-34px;bottom:-46px;animation-delay:-1s"><svg viewBox="-90 -90 180 180"><use href="#lily" transform="rotate(30) scale(1.2)"/></svg></div>
+  <div class="fl sway" style="width:80px;height:80px;left:48%;bottom:-48px;animation-delay:-4s"><svg viewBox="-90 -90 180 180"><use href="#lily" transform="scale(1.2)"/></svg></div>
+ </section>
+</main>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  document.getElementById('heart').addEventListener('click',function(){
+    stage.classList.add('opened');
+    window.scrollTo({top:0});
+  });
+})();
+</script>
+</body>
+</html>
